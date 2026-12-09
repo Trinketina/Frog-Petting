@@ -46,7 +46,7 @@ public class AnimationHandler {
                     float h = running_time - keyframe.timestamp();
                     float k;
                     if (j != i) {
-                        k = Mth.clamp(h / (keyframe2.timestamp() - keyframe.timestamp()), 0.0F, 1.0F);
+                        k = Mth.clampedLerp(h / (keyframe2.timestamp() - keyframe.timestamp()), 0.0F, 1.0F);
                     } else {
                         k = 0.0F;
                     }
