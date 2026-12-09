@@ -23,10 +23,15 @@ public abstract class PettingEntityModelMixin<T extends Entity> extends Model im
     @Unique
     private LivingEntity petting_entity;
     @Unique
-    boolean isLayer = true;
+    public boolean runsInPrepare = false;
 
     public PettingEntityModelMixin(Function<ResourceLocation, RenderType> function) {
         super(function);
+    }
+
+    @Override
+    public boolean frog_petting$runsInPrepare() {
+        return runsInPrepare;
     }
 
     @Override
@@ -66,19 +71,12 @@ public abstract class PettingEntityModelMixin<T extends Entity> extends Model im
         frog_Petting$setPettingAnim(petting_entity, petting_bob);
     }*/
 
-    /*@Override
-    public void frog_petting$resetPose() {
-        if (this.frog_petting$getModelRoot() != null) {
-            frog_petting$getModelRoot().getAllParts().forEach(ModelPart::resetPose);
-        }
-    }*/
-
 
     @Inject(method = "prepareMobModel", at = @At("HEAD"))
     public void preparePettingMobModel(T entity, float f, float g, float h, CallbackInfo ci) {
+        runsInPrepare = true;
         frog_petting$resetPose();
-        if (isLayer) {
-            frog_Petting$setPettingAnim(entity, (float) entity.tickCount + h, true);
-        }
+
+        frog_Petting$setPettingAnim(entity, (float) entity.tickCount + h, false);
     }
 }

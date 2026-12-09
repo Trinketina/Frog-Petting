@@ -10,7 +10,8 @@
     "PettingLivingEntityMixin",
     "PettingLivingEntityRendererMixin",
     "PettingMobMixin",
-    "PettingModelMixin"
+    "PettingModelMixin",
+    "PettingRenderLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
